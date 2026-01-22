@@ -1,0 +1,14 @@
+int maxProfit(int* prices, int pricesSize) {
+   int min=INT_MAX,max=INT_MIN,buy,sell,profit=0;
+   for(int i=0;i<pricesSize;i++){
+    if(min>prices[i]){
+        min=prices[i];
+        buy=i;
+    }
+    else{int currentprofit=prices[i]-min;
+        if(currentprofit > profit){
+        profit = prices[i] - min;}
+    }
+  }
+  return profit;
+}
