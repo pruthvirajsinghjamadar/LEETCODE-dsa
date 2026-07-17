@@ -1,0 +1,87 @@
+//https://leetcode.com/problems/next-greater-element-ii/description/
+
+
+// 76 % time complexity
+class Solution {
+
+    public int[] nextGreaterElements(int[] nums) {
+
+        int n = nums.length;
+
+        int[] ans = new int[n];
+
+        // Default answer = -1
+        Arrays.fill(ans, -1);
+
+        Stack<Integer> stack = new Stack<>();
+
+        // Traverse twice for circular array
+        for (int i = 0; i < 2 * n; i++) {
+
+            int index = i % n;
+
+            // Current element is greater
+            while (!stack.isEmpty() &&
+                   nums[index] > nums[stack.peek()]) {
+
+                int top = stack.pop();
+
+                ans[top] = nums[index];
+            }
+
+            // Push only during first pass
+            if (i < n) {
+                stack.push(index);
+            }
+        }
+
+        return ans;
+    }
+}
+
+
+// 11 % timecomplexity
+// class Solution {
+//     public int[] nextGreaterElements(int[] nums) {
+//         int n=nums.length;
+//         int [] num=new int[2*n];
+//                 for (int i = 0; i < n; i++) {
+
+//             num[i] = nums[i];
+//             num[i + n] = nums[i];
+//         }
+//         for(int i=0;i<n;i++){
+//             int temp=nums[i];
+//             nums[i]=-1;
+//             for(int j=i+1;j<2*n;j++){
+//                 if(num[j]>temp){
+//                     nums[i]=num[j];
+//                     break;
+//                 }
+//             }
+//         }
+
+//         return nums;
+//     }
+// }
+
+// 9% time complexity
+// class Solution {
+//     public int[] nextGreaterElements(int[] nums) {
+//         int n=nums.length;
+//         int [] ans=new int[n];
+
+//         for(int i=0;i<n;i++){
+//             ans[i]=-1;
+//             for(int j=1;j<n;j++){
+//                int index=(i+j)%n;
+//                if(nums[index]>nums[i]){
+//                 ans[i]=nums[index];
+//                 break;
+//                }
+//             }
+//         }
+
+//         return ans;
+//     }
+// }
